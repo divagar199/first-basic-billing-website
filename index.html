@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - teakadai</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-mug-hot"></i> teakadai
+        </div>
+        <nav class="navbar">
+            <a href="index.html" class="active"><i class="fas fa-file-invoice"></i> Billing</a>
+            <a href="sales.html"><i class="fas fa-chart-line"></i> Sales Dashboard</a>
+            <a href="admin.html"><i class="fas fa-cogs"></i> Admin / Products</a>
+        </nav>
+    </header>
+
+    <main class="container page-billing">
+        
+        <!-- Left Column: Customer & Cart -->
+        <div class="billing-col-left">
+            <div class="card">
+                <h2>Customer Details</h2>
+                <form id="customer-form">
+                    <div class="form-group">
+                        <label for="customer-name">Customer Name</label>
+                        <input type="text" id="customer-name" placeholder="Walk-in Customer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-mobile">Customer Mobile</label>
+                        <input type="tel" id="customer-mobile" placeholder="Enter 10-digit number" required>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Add Products to Bill</h2>
+                <form id="add-product-form">
+                    <div class="form-group">
+                        <label for="product-select">Select Product</label>
+                        <select id="product-select" required>
+                            <option value="">Loading products...</option>
+                        </select>
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="product-quantity">Quantity</label>
+                            <input type="number" id="product-quantity" value="1" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-cart-plus"></i> Add to Bill</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Column: Invoice Summary -->
+        <div class="billing-col-right">
+            <div class="card sticky-card">
+                <h2>Current Bill</h2>
+                <div class="cart-items" id="cart-items">
+                    <p class="cart-empty-msg">No items in the bill.</p>
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (GST @ 5%)</span>
+                        <span id="summary-tax">₹0.00</span>
+                    </div>
+                    <div class="summary-row grand-total">
+                        <span>Grand Total</span>
+                        <span id="summary-total">₹0.00</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-success btn-block" id="generate-invoice-btn" disabled>
+                    <i class="fas fa-file-invoice-dollar"></i> Generate Invoice
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal (Shows QR Code) -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Payment Request</h2>
+                <button class="modal-close-btn" data-target="#payment-modal">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <p>Scan the QR Code to pay the total amount.</p>
+                <div id="qr-code-container">
+                    <div class="loader"></div>
+                </div>
+                <h3 id="qr-total-amount" style="margin: 1rem 0;"></h3>
+                <p>UPI: <strong id="shop-upi-id"></strong></p>
+
+                <button class="btn btn-primary" id="send-payment-request-btn">
+                    <i class="fas fa-sms"></i> Send Payment Request
+                </button>
+                <button class="btn btn-success" id="simulate-payment-btn" style="display: none; margin-top: 1rem;">
+                    <i class="fas fa-check-circle"></i> Mark as Paid
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable Invoice Modal -->
+    <div class="modal-overlay" id="invoice-modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2>Invoice</h2>
+                <button class="modal-close-btn" data-target="#invoice-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- This div is for printing -->
+                <div id="invoice-print-area">
+                    <div class="invoice-header">
+                        <div class="invoice-logo">
+                            <i class="fas fa-mug-hot"></i>
+                            <h2 id="invoice-shop-name">teakadai</h2>
+                        </div>
+                        <div class="invoice-shop-details">
+                            <p id="invoice-shop-address">123 Tea Road, Coimbatore</p>
+                            <p>Phone: <span id="invoice-shop-phone">7550342194</span></p>
+                            <p>GSTIN: <span id="invoice-shop-gst">N/A</span></p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="invoice-customer-details">
+                        <div>
+                            <strong>Billed To:</strong>
+                            <p id="invoice-customer-name">N/A</p>
+                            <p>Mobile: <span id="invoice-customer-mobile">N/A</span></p>
+                        </div>
+                        <div>
+                            <strong>Invoice No:</strong> <span id="invoice-id">N/A</span><br>
+                            <strong>Date:</strong> <span id="invoice-date">N/A</span>
+                        </div>
+                    </div>
+
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoice-items-table">
+                            <!-- Items will be injected here -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" class="text-right">Subtotal</td>
+                                <td id="invoice-subtotal">₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="text-right">Tax (GST @ 5%)</td>
+                                <td id="invoice-tax">₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="text-right grand-total">Grand Total</td>
+                                <td id="invoice-total" class="grand-total">₹0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    
+                    <p class="invoice-footer">Thank you for your visit!</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="whatsapp-invoice-btn">
+                    <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                </button>
+                <button class="btn btn-primary" id="print-invoice-btn">
+                    <i class="fas fa-print"></i> Print / Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="billing.js"></script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+/* --- CSS Color & Font Theme --- */
+:root {
+    --primary-color: #6D4C41; /* Deep Brown */
+    --secondary-color: #FFB74D; /* Warm Orange */
+    --bg-color: #FFF8E1;      /* Creamy Beige */
+    --card-bg: #FFFFFF;
+    --text-color: #3E2723;
+    --border-color: #D7CCC8;
+    --accent-green: #4CAF50;
+    --accent-red: #E53935;
+    --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* --- General & Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; }
+
+/* --- Header & Navigation --- */
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+.header .logo i {
+    margin-right: 0.5rem;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    margin-left: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+.navbar a i {
+    margin-right: 0.5rem;
+}
+
+.navbar a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.navbar a.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* --- Shared Components: Buttons, Forms, Cards --- */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+.btn:disabled {
+    background-color: #BDBDBD;
+    color: #757575;
+    cursor: not-allowed;
+}
+.btn.btn-block {
+    width: 100%;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-primary:hover:not(:disabled) {
+    background-color: #4E342E;
+}
+.btn-success {
+    background-color: var(--accent-green);
+    color: white;
+}
+.btn-success:hover:not(:disabled) {
+    background-color: #388E3C;
+}
+.btn-danger {
+    background-color: var(--accent-red);
+    color: white;
+}
+.btn-danger:hover:not(:disabled) {
+    background-color: #C62828;
+}
+.btn-secondary {
+    background-color: #9E9E9E;
+    color: white;
+}
+.btn-secondary:hover:not(:disabled) {
+    background-color: #757575;
+}
+.btn-warning {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+.btn-warning:hover:not(:disabled) {
+    background-color: #FFA726;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group input[type="password"],
+.form-group input[type="file"],
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+.form-group-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+}
+.form-group-row .form-group {
+    flex-grow: 1;
+}
+
+/* --- Billing Page Layout --- */
+.page-billing {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 1.5rem;
+}
+.billing-col-right .sticky-card {
+    position: sticky;
+    top: 110px;
+}
+.cart-items {
+    min-height: 150px;
+    max-height: 400px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+.cart-empty-msg {
+    color: #999;
+    text-align: center;
+    padding-top: 4rem;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0.25rem;
+    border-bottom: 1px dashed var(--border-color);
+}
+.cart-item-details { flex-grow: 1; }
+.cart-item-details .name { font-weight: bold; }
+.cart-item-details .price { font-size: 0.9rem; color: #777; }
+.cart-item-actions { display: flex; align-items: center; }
+.cart-item-actions button {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+    color: var(--accent-red);
+}
+.cart-summary .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+.cart-summary .grand-total {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    border-top: 2px solid var(--primary-color);
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+/* --- Modals (Shared) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+}
+.modal-content.modal-lg {
+    max-width: 800px;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.modal-close-btn {
+    background: none; border: none; font-size: 1.8rem;
+    cursor: pointer; color: #888;
+}
+.modal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+.modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    background-color: #f9f9f9;
+}
+
+/* --- Payment Modal --- */
+#qr-code-container {
+    width: 250px;
+    height: 250px;
+    margin: 1rem auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.loader {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid var(--primary-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Invoice Modal (Printable) --- */
+#invoice-print-area {
+    border: 1px solid #eee;
+    padding: 2rem;
+}
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.invoice-logo { text-align: left; }
+.invoice-logo i { font-size: 3rem; color: var(--primary-color); }
+.invoice-logo h2 { margin-bottom: 0; }
+.invoice-shop-details { text-align: right; }
+.invoice-shop-details p { margin: 0; }
+.invoice-customer-details {
+    display: flex;
+    justify-content: space-between;
+    margin: 2rem 0;
+}
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+.invoice-table th, .invoice-table td {
+    border: 1px solid #eee;
+    padding: 0.75rem;
+    text-align: left;
+}
+.invoice-table thead {
+    background-color: #f9f9f9;
+}
+.invoice-table .text-right { text-align: right; }
+.invoice-table tfoot .grand-total {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+.invoice-footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: #888;
+}
+
+/* --- Admin Page --- */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+.tab-link {
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+.tab-link.active {
+    border-bottom-color: var(--primary-color);
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+.admin-layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 1.5rem;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.data-table th, .data-table td {
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: middle;
+}
+.data-table thead { background-color: #f9f9f9; }
+.data-table .product-image-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.data-table .actions { display: flex; gap: 0.5rem; }
+.data-table .actions .btn { padding: 0.5rem; }
+.data-actions { display: flex; flex-direction: column; gap: 1rem; }
+
+/* --- Sales Dashboard --- */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.kpi-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem;
+    border-left: 5px solid var(--primary-color);
+}
+.kpi-card:nth-child(2) { border-left-color: var(--secondary-color); }
+.kpi-card:nth-child(3) { border-left-color: var(--accent-green); }
+.kpi-card:nth-child(4) { border-left-color: var(--accent-red); }
+.kpi-card h3 {
+    font-size: 1.1rem;
+    color: #777;
+    margin-bottom: 0.5rem;
+}
+.kpi-card p {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.kpi-card span {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.chart-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 300px;
+    border-left: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+    padding: 0.5rem;
+}
+.chart-bar {
+    width: 12%;
+    background-color: var(--primary-color);
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    text-align: center;
+    transition: height 0.5s ease-out;
+}
+.chart-bar .bar-label {
+    font-size: 0.8rem;
+    position: absolute;
+    bottom: -20px;
+    width: 100%;
+    left: 0;
+}
+.chart-bar .bar-value {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: white;
+    position: absolute;
+    top: -25px;
+    width: 100%;
+    left: 0;
+    display: none; /* Show on hover */
+}
+.chart-bar:hover .bar-value {
+    display: block;
+}
+
+/* --- Print Styles --- */
+@media print {
+    body, .modal-content {
+        background-color: white;
+        box-shadow: none;
+    }
+    .modal-overlay {
+        position: static;
+        background: none;
+        display: block;
+        opacity: 1;
+        visibility: visible;
+    }
+    .modal-header, .modal-footer, .header, .navbar, .page-billing, .admin-content, .dashboard-layout, .kpi-grid, h1 {
+        display: none;
+    }
+    .modal-body {
+        padding: 0;
+        overflow: visible;
+    }
+    #invoice-print-area {
+        border: none;
+        padding: 0;
+    }
+    .modal-content.modal-lg {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1200px) {
+    .page-billing {
+        grid-template-columns: 1fr 350px;
+    }
+    .admin-layout {
+        grid-template-columns: 350px 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .page-billing, .admin-layout, .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+    .billing-col-right .sticky-card {
+        position: static;
+    }
+    .navbar {
+        width: 100%;
+        margin-top: 1rem;
+        justify-content: center;
+    }
+    .header {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 1rem auto;
+    }
+    .header {
+        padding: 1rem;
+    }
+    .navbar a {
+        padding: 0.5rem;
+        margin-left: 0.5rem;
+    }
+    .navbar a i {
+        margin-right: 0.2rem;
+    }
+    .navbar a span {
+        display: none; /* Hide text on mobile nav, or adjust as needed */
+    }
+    .card {
+        padding: 1rem;
+    }
+    .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
